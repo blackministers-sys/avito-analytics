@@ -10,8 +10,10 @@ from vehicle_analytics import analyze_vehicle_groups
 from history_store import HistoryStore
 from excel_import import read_excel_preserving_hyperlinks
 from flask import Flask, request, render_template_string, send_file, redirect
+from chat_analytics.api import chat_api
 
 app = Flask(__name__)
+app.register_blueprint(chat_api)
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024  # 20 MB
 
 # Avito Excel export columns. Column names are normalized to tolerate NBSPs.
